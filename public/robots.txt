@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://plugininstaller.its2pawan.online/sitemap.xml
