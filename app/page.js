@@ -10,36 +10,51 @@ const SOCIALS = [
   ["itch.io", "https://its2pawan.itch.io"], ["Email", "mailto:its2pawan.offical@gmail.com"],
 ];
 const css = `
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#0e1013;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif}
-a{color:#1bd96a;text-decoration:none}a:hover{text-decoration:underline}
-.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:10;display:flex;gap:22px;align-items:center;padding:12px 22px;border-radius:999px;background:rgba(22,24,28,.72);backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.12);font-size:15px}
-.nav b{color:#fff}.nav a{color:#e8e8ed}
-.hero{padding:170px 24px 90px;text-align:center;background:radial-gradient(900px 500px at 50% -10%,rgba(27,217,106,.28),transparent 65%),#0e1013}
-.hero h1{font-size:clamp(52px,9vw,104px);letter-spacing:-.022em;line-height:1.02;margin:0}
-.hero h1 span{color:#1bd96a}.hero p{font-size:clamp(19px,2.6vw,27px);color:#a7adb8;max-width:820px;margin:26px auto;line-height:1.45}
-.btn{display:inline-block;background:#1bd96a;color:#07130b!important;font-weight:700;padding:16px 32px;border-radius:999px;font-size:18px;margin:6px}
-.btn2{display:inline-block;background:rgba(255,255,255,.1);color:#fff!important;padding:16px 32px;border-radius:999px;font-size:18px;margin:6px;border:1px solid rgba(255,255,255,.16)}
-.wrap{max-width:980px;margin:auto;padding:30px 24px 80px}
-.card{background:#16181c;border:1px solid #262a31;border-radius:28px;padding:36px;margin:26px 0}
-h2{font-size:clamp(32px,5vw,52px);letter-spacing:-.018em;margin:0 0 18px}h3{font-size:24px;margin:28px 0 10px}
-p,li{font-size:18px;line-height:1.65;color:#c9ced8}
-code{background:#0b0d10;border:1px solid #2b3038;border-radius:10px;padding:3px 9px;color:#7dffb0;font-size:16px}
-pre{background:#0b0d10;border:1px solid #2b3038;border-radius:18px;padding:22px;overflow:auto;color:#d7ffe4;font-size:16px;line-height:1.6}
-table{width:100%;border-collapse:collapse;font-size:17px}td,th{border-bottom:1px solid #262a31;padding:14px;text-align:left;color:#c9ced8}
-footer{background:#08090b;padding:60px 24px;text-align:center;color:#8b919d}
-footer .links{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:center;max-width:900px;margin:24px auto}
-@media(max-width:640px){.nav{gap:14px;font-size:14px;width:94%}.card{padding:26px}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#0a0c0e;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#1bd96a;text-decoration:none;transition:.25s}a:hover{color:#5cff9d}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:6px;align-items:center;padding:8px;border-radius:999px;background:rgba(28,31,36,.55);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18);font-size:15px;white-space:nowrap}
+.nav b{color:#fff;padding:8px 14px}.nav a{color:#e8e8ed;padding:9px 16px;border-radius:999px}
+.nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.nav .dl{background:#1bd96a;color:#07130b!important;font-weight:700}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:150px 24px 80px;background:radial-gradient(1000px 560px at 50% -8%,rgba(27,217,106,.30),transparent 65%),radial-gradient(700px 420px at 85% 30%,rgba(27,217,106,.10),transparent 60%),#0a0c0e}
+.hero>*{animation:rise .9s cubic-bezier(.22,1,.36,1) both}.hero p{animation-delay:.12s}.hero .cta{animation-delay:.24s}
+.pill{display:inline-block;padding:8px 18px;border-radius:999px;background:rgba(27,217,106,.14);border:1px solid rgba(27,217,106,.4);color:#5cff9d;font-size:14px;font-weight:600;margin-bottom:26px}
+.hero h1{font-size:clamp(54px,9.5vw,112px);letter-spacing:-.024em;line-height:1.0;margin:0;font-weight:800}
+.hero h1 span{background:linear-gradient(92deg,#1bd96a,#8dffbe);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(19px,2.6vw,27px);color:#a7adb8;max-width:840px;margin:28px auto;line-height:1.5}
+.btn{display:inline-block;background:#1bd96a;color:#07130b!important;font-weight:700;padding:17px 34px;border-radius:999px;font-size:18px;margin:6px;box-shadow:0 14px 36px rgba(27,217,106,.35);transition:.3s cubic-bezier(.22,1,.36,1)}
+.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 20px 44px rgba(27,217,106,.45)}
+.btn2{display:inline-block;background:rgba(255,255,255,.08);backdrop-filter:blur(16px);color:#fff!important;padding:17px 34px;border-radius:999px;font-size:18px;margin:6px;border:1px solid rgba(255,255,255,.18);transition:.3s}
+.btn2:hover{background:rgba(255,255,255,.16);transform:translateY(-3px)}
+.term{margin:54px auto 0;max-width:680px;width:100%;text-align:left;background:rgba(16,18,22,.78);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.13);border-radius:24px;padding:24px 28px;box-shadow:0 30px 70px rgba(0,0,0,.5);animation:floaty 7s ease-in-out infinite;font-family:ui-monospace,Menlo,monospace;font-size:16px;line-height:1.9;color:#d7ffe4}
+.term .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px}
+.wrap{max-width:1000px;margin:auto;padding:20px 24px 90px}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.10);border-radius:32px;padding:42px;margin:28px 0;box-shadow:0 24px 60px rgba(0,0,0,.35);transition:.35s cubic-bezier(.22,1,.36,1)}
+.card:hover{transform:translateY(-4px);border-color:rgba(27,217,106,.35)}
+h2{font-size:clamp(34px,5vw,54px);letter-spacing:-.02em;margin:0 0 18px}h3{font-size:24px;margin:30px 0 10px}
+p,li{font-size:18px;line-height:1.68;color:#c9ced8}
+code{background:rgba(27,217,106,.10);border:1px solid rgba(27,217,106,.25);border-radius:9px;padding:3px 9px;color:#7dffb0;font-size:16px}
+pre{background:#07090b;border:1px solid rgba(255,255,255,.10);border-radius:20px;padding:24px;overflow:auto;color:#d7ffe4;font-size:16px;line-height:1.65}
+table{width:100%;border-collapse:collapse;font-size:17px}td,th{border-bottom:1px solid rgba(255,255,255,.09);padding:15px;text-align:left;color:#c9ced8}
+footer{background:#060708;padding:70px 24px;text-align:center;color:#8b919d;border-top:1px solid rgba(255,255,255,.07)}
+footer .links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:920px;margin:26px auto}
+footer .links a{padding:9px 18px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);color:#e8e8ed}
+footer .links a:hover{background:rgba(27,217,106,.16);border-color:rgba(27,217,106,.45);color:#fff}
+@media(max-width:640px){.nav{font-size:13.5px;max-width:96vw;overflow-x:auto}.nav b{display:none}.card{padding:28px 22px}.hero{padding-top:120px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 `;
 export default function Page() {
   return (<main>
     <style>{css}</style>
-    <nav className="nav"><b>PluginInstaller</b><a href="#install">Install</a><a href="#usage">Usage</a><a href="#agents">Agents</a><a href={DOWNLOAD}>Download</a></nav>
+    <nav className="nav"><b>PluginInstaller</b><a href="#install">Install</a><a href="#usage">Usage</a><a href="#agents">Agents</a><a className="dl" href={DOWNLOAD}>Download</a></nav>
     <section className="hero">
+      <span className="pill">Paper 26.4.1 · Version 1.0.0 · Free</span>
       <h1>Install plugins.<br /><span>From console.</span></h1>
       <p>PluginInstaller by Pawan Kumar (Its2Pawan) downloads and enables Paper/Bukkit plugins with one console command — by Modrinth slug or direct JAR URL. Made for server owners and AI agents managing Minecraft servers.</p>
-      <a className="btn" href={DOWNLOAD}>Download PluginInstaller 1.0.0</a>
-      <a className="btn2" href="#usage">Read the docs</a>
-      <p style={{fontSize:16}}>Paper 26.4.1 · Java 25 · Version 1.0.0 · Free</p>
+      <div className="cta"><a className="btn" href={DOWNLOAD}>Download PluginInstaller 1.0.0</a><a className="btn2" href="#usage">Read the docs</a></div>
+      <div className="term"><span className="dot" style={{background:"#ff5f57"}}></span><span className="dot" style={{background:"#febc2e"}}></span><span className="dot" style={{background:"#28c840"}}></span><br/>&gt; plugininstall gsit<br/>Downloading GSit-3.9.0.jar...<br/><span style={{color:"#1bd96a"}}>Installed and enabled GSit v3.9.0</span></div>
     </section>
     <div className="wrap">
       <section className="card" id="install"><h2>Install</h2>
